@@ -1,91 +1,35 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Christmas AR Test</title>
 
-  <!-- ================================= -->
-  <!-- ① ライブラリの読み込み -->
-  <!-- ================================= -->
+  <!-- MindAR本体 -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
 
-  <!-- AR空間を表示するライブラリ -->
+  <!-- A-Frame -->
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
 
-  <!-- カードの画像を認識するライブラリ -->
+  <!-- MindARとA-Frameの連携 -->
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-
-
-  <!-- ================================= -->
-  <!-- ② 画面サイズ・カメラ表示の設定 -->
-  <!-- ================================= -->
-
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: black;
-    }
-
-    a-scene {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-    }
-
-    /* カメラ映像を画面全体に表示 */
-    .mindar-ui-overlay {
-      display: none;
-    }
-  </style>
-
 </head>
-
 
 <body>
 
-  <!-- ================================= -->
-  <!-- ③ AR画面の設定 -->
-  <!-- ================================= -->
-
   <a-scene
-    mindar-image="
-      imageTargetSrc: ./targets.mind;
-      autoStart: true;
-    "
-    embedded
-    color-space="sRGB"
-    renderer="colorManagement: true"
+    mindar-image="imageTargetSrc: ./targets.mind;"
     vr-mode-ui="enabled: false"
     device-orientation-permission-ui="enabled: false">
-
-
-    <!-- ================================= -->
-    <!-- ④ スマホのカメラ -->
-    <!-- ================================= -->
 
     <a-camera
       position="0 0 0"
       look-controls="enabled: false">
     </a-camera>
 
-
-    <!-- ================================= -->
-    <!-- ⑤ ARオブジェクト表示エリア -->
-    <!-- ★★★ 将来ここを差し替える ★★★ -->
-    <!-- ================================= -->
-
     <a-entity mindar-image-target="targetIndex: 0">
 
-      <!-- 仮のテストオブジェクト：青い箱 -->
       <a-box
         position="0 0 0.15"
         width="0.2"
@@ -94,8 +38,6 @@
         color="#0077FF">
       </a-box>
 
-
-      <!-- 画像認識が成功したことを示す文字 -->
       <a-text
         value="TARGET FOUND!"
         position="-0.35 -0.25 0.1"
@@ -104,11 +46,6 @@
       </a-text>
 
     </a-entity>
-
-    <!-- ================================= -->
-    <!-- ⑤ ARオブジェクト表示エリア終了 -->
-    <!-- ================================= -->
-
 
   </a-scene>
 
