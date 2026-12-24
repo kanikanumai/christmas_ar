@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR Test</title>
+
+  <!-- ① A-Frame：AR空間を表示する -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <!-- ② MindAR：画像を認識する -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <!-- ③ AR画面の設定 -->
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    embedded
+    color-space="sRGB"
+    renderer="colorManagement: true"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <!-- ④ スマホのカメラ -->
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+    <!-- ================================= -->
+    <!-- ⑤ ARオブジェクト：後で差し替える -->
+    <!-- ================================= -->
+
+    <a-entity mindar-image-target="targetIndex: 0">
+
+      <!-- テスト用の青い箱 -->
+      <a-box
+        position="0 0 0.15"
+        width="0.2"
+        height="0.2"
+        depth="0.2"
+        color="#0077FF">
+      </a-box>
+
+      <!-- 認識確認用の文字 -->
+      <a-text
+        value="TARGET FOUND!"
+        position="-0.35 -0.25 0.1"
+        color="red"
+        width="1">
+      </a-text>
+
+    </a-entity>
+
+    <!-- ================================= -->
+    <!-- ⑤ ARオブジェクト終了 -->
+    <!-- ================================= -->
+
+  </a-scene>
+
+</body>
+</html>
