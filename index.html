@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Christmas AR Test</title>
+  <title>Christmas AR</title>
 
   <!-- MindAR本体 -->
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
@@ -23,31 +23,93 @@
     vr-mode-ui="enabled: false"
     device-orientation-permission-ui="enabled: false">
 
+    <!-- 3Dモデルの読み込み -->
+    <a-assets>
+      <a-asset-item
+        id="treeAsset"
+        src="./Christmas_tree.glb">
+      </a-asset-item>
+
+      <a-asset-item
+        id="kadomatsuAsset"
+        src="./kadomatsu.glb">
+      </a-asset-item>
+    </a-assets>
+
     <a-camera
       position="0 0 0"
       look-controls="enabled: false">
     </a-camera>
 
-    <a-entity mindar-image-target="targetIndex: 0">
+    <!-- ARマーカー認識時の表示 -->
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
 
-      <a-box
-        position="0 0 0.15"
-        width="0.2"
-        height="0.2"
-        depth="0.2"
-        color="#0077FF">
-      </a-box>
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.05 0.05 0.05"
+        visible="false">
+      </a-gltf-model>
 
-      <a-text
-        value="TARGET FOUND!"
-        position="-0.35 -0.25 0.1"
-        color="red"
-        width="1">
-      </a-text>
+      <!-- 門松：最初は非表示 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
+        scale="0.05 0.05 0.05"
+        visible="false">
+      </a-gltf-model>
 
     </a-entity>
 
   </a-scene>
+
+  <!-- 表示切り替えの処理 -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let switchTimer = null;
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(switchTimer);
+
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        console.log("Christmas tree appeared!");
+
+        // 10秒後に門松へ切り替え
+        switchTimer = setTimeout(() => {
+
+          tree.setAttribute("visible", false);
+          kadomatsu.setAttribute("visible", true);
+
+          console.log("Kadomatsu appeared!");
+
+        }, 10000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(switchTimer);
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+      });
+
+    });
+  </script>
 
 </body>
 </html>
