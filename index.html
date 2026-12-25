@@ -12,6 +12,7 @@
 </head>
 
 <body>
+
   <a-scene
     mindar-image="imageTargetSrc: ./targets.mind;"
     vr-mode-ui="enabled: false"
@@ -19,12 +20,14 @@
 
     <a-assets>
       <a-asset-item id="treeAsset" src="./Christmas_tree.glb"></a-asset-item>
+      <a-asset-item id="kadomatsuAsset" src="./kadomatsu.glb"></a-asset-item>
     </a-assets>
 
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
     <a-entity id="target" mindar-image-target="targetIndex: 0">
 
+      <!-- クリスマスツリー -->
       <a-gltf-model
         id="treeModel"
         src="#treeAsset"
@@ -34,7 +37,18 @@
         visible="false">
       </a-gltf-model>
 
+      <!-- 門松 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 -0.8"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
     </a-entity>
+
   </a-scene>
 
   <script>
@@ -42,17 +56,18 @@
 
       const target = document.querySelector("#target");
       const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
 
-      let fadeTimer = null;
+      let treeMaterials = [];
+      let kadomatsuMaterials = [];
+
+      let startTimer = null;
       let animationFrame = null;
-      let materials = [];
 
-      // GLBの読み込みが完了したらマテリアルを取得
-      tree.addEventListener("model-loaded", () => {
+      // GLBのマテリアルを取得して透明化に備える
+      function prepareModel(model, materialList) {
 
-        materials = [];
-
-        tree.object3D.traverse((object) => {
+        model.object3D.traverse((object) => {
 
           if (!object.isMesh) return;
 
@@ -62,69 +77,131 @@
 
           list.forEach((material) => {
 
-            if (!material) return;
+            if (!material || materialList.includes(material)) return;
 
             material.transparent = true;
             material.opacity = 1;
-            material.depthWrite = true;
             material.needsUpdate = true;
 
-            materials.push(material);
+            materialList.push(material);
 
           });
 
         });
 
-        console.log("Tree materials:", materials.length);
-
-      });
+      }
 
       // 透明度を変更
-      function changeOpacity(value) {
+      function changeOpacity(materialList, value) {
 
-        materials.forEach((material) => {
+        materialList.forEach((material) => {
           material.opacity = value;
         });
 
       }
 
-      // マーカーを認識したとき
+      // モデル読み込み完了
+      tree.addEventListener("model-loaded", () => {
+        prepareModel(tree, treeMaterials);
+        changeOpacity(treeMaterials, 1);
+        console.log("Tree loaded");
+      });
+
+      kadomatsu.addEventListener("model-loaded", () => {
+        prepareModel(kadomatsu, kadomatsuMaterials);
+        changeOpacity(kadomatsuMaterials, 1);
+        console.log("Kadomatsu loaded");
+      });
+
+      // 初期状態に戻す
+      function resetModels() {
+
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 -0.8");
+
+        changeOpacity(treeMaterials, 1);
+        changeOpacity(kadomatsuMaterials, 0);
+
+      }
+
+      // ツリーから門松への切り替え
+      function startTransition() {
+
+        const duration = 3000;
+        const startTime = performance.now();
+
+        // 門松を表示しておく
+        kadomatsu.setAttribute("visible", true);
+
+        function animate(now) {
+
+          const progress = Math.min(
+            (now - startTime) / duration,
+            1
+          );
+
+          // なめらかな加速・減速
+          const eased = progress * progress * (3 - 2 * progress);
+
+          // ツリー：下降しながら透明に
+          tree.setAttribute(
+            "position",
+            0 0 ${0.1 - 0.9 * eased}
+          );
+
+          changeOpacity(treeMaterials, 1 - eased);
+
+          // 門松：下から上昇しながら出現
+          kadomatsu.setAttribute(
+            "position",
+            0 0 ${-0.8 + 0.9 * eased}
+          );
+
+          changeOpacity(kadomatsuMaterials, eased);
+
+          if (progress < 1) {
+
+            animationFrame = requestAnimationFrame(animate);
+
+          } else {
+
+            // 最終状態
+            tree.setAttribute("visible", false);
+            tree.setAttribute("position", "0 0 0.1");
+
+            kadomatsu.setAttribute("position", "0 0 0.1");
+
+            changeOpacity(treeMaterials, 1);
+            changeOpacity(kadomatsuMaterials, 1);
+
+            animationFrame = null;
+
+          }
+
+        }
+
+        animationFrame = requestAnimationFrame(animate);
+
+      }
+
+      // マーカー認識
       target.addEventListener("targetFound", () => {
 
-        clearTimeout(fadeTimer);
+        clearTimeout(startTimer);
 
         if (animationFrame !== null) {
           cancelAnimationFrame(animationFrame);
           animationFrame = null;
         }
 
-        tree.setAttribute("position", "0 0 0.1");
-        changeOpacity(1);
+        resetModels();
+
         tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
 
-        fadeTimer = setTimeout(() => {
-
-          const startTime = performance.now();
-
-          function fade(now) {
-
-            const progress = Math.min(
-              (now - startTime) / 3000,
-              1
-            );
-
-            changeOpacity(1 - progress);
-
-            if (progress < 1) {
-              animationFrame = requestAnimationFrame(fade);
-            } else {
-              animationFrame = null;
-            }
-
-          }
-
-          animationFrame = requestAnimationFrame(fade);
-
+        // 5秒後に切り替え開始
+        startTimer = setTimeout(() => {
+          startTransition();
         }, 5000);
 
       });
@@ -132,20 +209,22 @@
       // マーカーを見失ったとき
       target.addEventListener("targetLost", () => {
 
-        clearTimeout(fadeTimer);
+        clearTimeout(startTimer);
 
         if (animationFrame !== null) {
           cancelAnimationFrame(animationFrame);
           animationFrame = null;
         }
 
-        changeOpacity(1);
         tree.setAttribute("visible", false);
-        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("visible", false);
+
+        resetModels();
 
       });
 
     });
   </script>
+
 </body>
 </html>
