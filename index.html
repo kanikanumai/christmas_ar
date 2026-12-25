@@ -20,23 +20,23 @@
     device-orientation-permission-ui="enabled: false">
 
     <a-assets>
-      <a-asset-item
-        id="treeAsset"
-        src="./Christmas_tree.glb">
-      </a-asset-item>
-
-      <a-asset-item
-        id="kadomatsuAsset"
-        src="./kadomatsu.glb">
-      </a-asset-item>
+      <a-asset-item id="treeAsset" src="./Christmas_tree.glb"></a-asset-item>
+      <a-asset-item id="kadomatsuAsset" src="./kadomatsu.glb"></a-asset-item>
     </a-assets>
 
-    <a-camera
-      position="0 0 0"
-      look-controls="enabled: false">
-    </a-camera>
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
     <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- 地面マスク -->
+      <a-plane
+        id="groundMask"
+        position="0 0 0"
+        rotation="0 0 0"
+        width="1"
+        height="1"
+        material="color: #ffffff; transparent: true; opacity: 0; depthWrite: true; side: double">
+      </a-plane>
 
       <!-- クリスマスツリー -->
       <a-gltf-model
@@ -75,9 +75,31 @@
       const target = document.querySelector("#target");
       const tree = document.querySelector("#treeModel");
       const kadomatsu = document.querySelector("#kadomatsuModel");
+      const ground = document.querySelector("#groundMask");
 
       let sinkTimer = null;
       let kadomatsuTimer = null;
+
+      // 地面マスクの描画設定
+      function setupGroundMask() {
+
+        if (!ground.object3D) return;
+
+        const mesh = ground.getObject3D("mesh");
+        if (!mesh) return;
+
+        mesh.renderOrder = 1;
+
+        mesh.material.depthTest = true;
+        mesh.material.depthWrite = true;
+        mesh.material.colorWrite = false;
+        mesh.material.transparent = false;
+
+        console.log("Ground mask ready!");
+      }
+
+      ground.addEventListener("loaded", setupGroundMask);
+      ground.addEventListener("object3dset", setupGroundMask);
 
       // マーカーを認識したとき
       target.addEventListener("targetFound", () => {
@@ -85,33 +107,21 @@
         clearTimeout(sinkTimer);
         clearTimeout(kadomatsuTimer);
 
-        // 両方のモデルを初期位置に戻す
         tree.setAttribute("position", "0 0 0.1");
         kadomatsu.setAttribute("position", "0 0 0.1");
 
-        // ツリーを表示
         tree.setAttribute("visible", true);
         kadomatsu.setAttribute("visible", false);
 
-        console.log("Christmas tree appeared!");
+        setupGroundMask();
 
-        // 5秒後にツリーが沈み始める
         sinkTimer = setTimeout(() => {
-
           tree.emit("sink");
-
-          console.log("Christmas tree sinking!");
-
         }, 5000);
 
-        // 8秒後に門松を表示
         kadomatsuTimer = setTimeout(() => {
-
           tree.setAttribute("visible", false);
           kadomatsu.setAttribute("visible", true);
-
-          console.log("Kadomatsu appeared!");
-
         }, 8000);
 
       });
@@ -125,7 +135,6 @@
         tree.setAttribute("visible", false);
         kadomatsu.setAttribute("visible", false);
 
-        // 次回認識時のために初期位置へ戻す
         tree.setAttribute("position", "0 0 0.1");
         kadomatsu.setAttribute("position", "0 0 0.1");
 
