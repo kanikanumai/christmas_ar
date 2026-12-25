@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -6,13 +7,8 @@
 
   <title>Christmas AR</title>
 
-  <!-- MindAR本体 -->
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
-
-  <!-- A-Frame -->
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-
-  <!-- MindARとA-Frameの連携 -->
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 </head>
 
@@ -23,7 +19,6 @@
     vr-mode-ui="enabled: false"
     device-orientation-permission-ui="enabled: false">
 
-    <!-- 3Dモデルの読み込み -->
     <a-assets>
       <a-asset-item
         id="treeAsset"
@@ -41,7 +36,6 @@
       look-controls="enabled: false">
     </a-camera>
 
-    <!-- ARマーカー認識時の表示 -->
     <a-entity id="target" mindar-image-target="targetIndex: 0">
 
       <!-- クリスマスツリー -->
@@ -51,7 +45,14 @@
         position="0 0 0.1"
         scale="0.4 0.4 0.4"
         rotation="-90 180 0"
-        visible="false">
+        visible="false"
+        animation__sink="
+          property: position;
+          to: 0 -0.3 0.1;
+          dur: 3000;
+          easing: easeInCubic;
+          startEvents: sink;
+          autoplay: false">
       </a-gltf-model>
 
       <!-- 門松 -->
@@ -68,7 +69,6 @@
 
   </a-scene>
 
-  <!-- 表示切り替えの処理 -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
 
@@ -78,25 +78,33 @@
 
       let switchTimer = null;
 
+      // ツリーが沈み終わったとき
+      tree.addEventListener("animationcomplete__sink", () => {
+        tree.setAttribute("visible", false);
+        console.log("Christmas tree disappeared!");
+      });
+
       // マーカーを認識したとき
       target.addEventListener("targetFound", () => {
 
         clearTimeout(switchTimer);
 
+        // ツリーの位置を初期化
+        tree.setAttribute("position", "0 0 0.1");
+
+        // 表示
         tree.setAttribute("visible", true);
         kadomatsu.setAttribute("visible", false);
 
         console.log("Christmas tree appeared!");
 
-        // 10秒後に門松へ切り替え
+        // 5秒後に沈み始める
         switchTimer = setTimeout(() => {
 
-          tree.setAttribute("visible", false);
-          kadomatsu.setAttribute("visible", true);
+          tree.emit("sink");
+          console.log("Christmas tree sinking!");
 
-          console.log("Kadomatsu appeared!");
-
-        }, 10000);
+        }, 5000);
 
       });
 
@@ -107,6 +115,9 @@
 
         tree.setAttribute("visible", false);
         kadomatsu.setAttribute("visible", false);
+
+        // 次回認識時のために位置を戻す
+        tree.setAttribute("position", "0 0 0.1");
 
       });
 
