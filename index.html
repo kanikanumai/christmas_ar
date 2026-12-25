@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Christmas AR</title>
+
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
@@ -18,7 +19,6 @@
 
     <a-assets>
       <a-asset-item id="treeAsset" src="./Christmas_tree.glb"></a-asset-item>
-      <a-asset-item id="kadomatsuAsset" src="./kadomatsu.glb"></a-asset-item>
     </a-assets>
 
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
@@ -31,22 +31,6 @@
         position="0 0 0.1"
         scale="0.4 0.4 0.4"
         rotation="-90 180 0"
-        visible="false"
-        animation__sink="
-          property: position;
-          to: 0 0 -0.8;
-          dur: 3000;
-          easing: easeInCubic;
-          startEvents: sink;
-          autoplay: false">
-      </a-gltf-model>
-
-      <a-gltf-model
-        id="kadomatsuModel"
-        src="#kadomatsuAsset"
-        position="0 0 0.1"
-        scale="0.15 0.15 0.15"
-        rotation="-90 180 0"
         visible="false">
       </a-gltf-model>
 
@@ -58,43 +42,106 @@
 
       const target = document.querySelector("#target");
       const tree = document.querySelector("#treeModel");
-      const kadomatsu = document.querySelector("#kadomatsuModel");
 
-      let sinkTimer = null;
-      let kadomatsuTimer = null;
+      let fadeTimer = null;
+      let animationFrame = null;
+      let materials = [];
 
-      target.addEventListener("targetFound", () => {
+      // GLBの読み込みが完了したらマテリアルを取得
+      tree.addEventListener("model-loaded", () => {
 
-        clearTimeout(sinkTimer);
-        clearTimeout(kadomatsuTimer);
+        materials = [];
 
-        tree.setAttribute("position", "0 0 0.1");
-        kadomatsu.setAttribute("position", "0 0 0.1");
+        tree.object3D.traverse((object) => {
 
-        tree.setAttribute("visible", true);
-        kadomatsu.setAttribute("visible", false);
+          if (!object.isMesh) return;
 
-        sinkTimer = setTimeout(() => {
-          tree.emit("sink");
-        }, 5000);
+          const list = Array.isArray(object.material)
+            ? object.material
+            : [object.material];
 
-        kadomatsuTimer = setTimeout(() => {
-          tree.setAttribute("visible", false);
-          kadomatsu.setAttribute("visible", true);
-        }, 8000);
+          list.forEach((material) => {
+
+            if (!material) return;
+
+            material.transparent = true;
+            material.opacity = 1;
+            material.depthWrite = true;
+            material.needsUpdate = true;
+
+            materials.push(material);
+
+          });
+
+        });
+
+        console.log("Tree materials:", materials.length);
 
       });
 
-      target.addEventListener("targetLost", () => {
+      // 透明度を変更
+      function changeOpacity(value) {
 
-        clearTimeout(sinkTimer);
-        clearTimeout(kadomatsuTimer);
+        materials.forEach((material) => {
+          material.opacity = value;
+        });
 
-        tree.setAttribute("visible", false);
-        kadomatsu.setAttribute("visible", false);
+      }
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(fadeTimer);
+
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
 
         tree.setAttribute("position", "0 0 0.1");
-        kadomatsu.setAttribute("position", "0 0 0.1");
+        changeOpacity(1);
+        tree.setAttribute("visible", true);
+
+        fadeTimer = setTimeout(() => {
+
+          const startTime = performance.now();
+
+          function fade(now) {
+
+            const progress = Math.min(
+              (now - startTime) / 3000,
+              1
+            );
+
+            changeOpacity(1 - progress);
+
+            if (progress < 1) {
+              animationFrame = requestAnimationFrame(fade);
+            } else {
+              animationFrame = null;
+            }
+
+          }
+
+          animationFrame = requestAnimationFrame(fade);
+
+        }, 5000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(fadeTimer);
+
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+
+        changeOpacity(1);
+        tree.setAttribute("visible", false);
+        tree.setAttribute("position", "0 0 0.1");
 
       });
 
