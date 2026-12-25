@@ -72,16 +72,67 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
 
+      const scene = document.querySelector("a-scene");
       const target = document.querySelector("#target");
       const tree = document.querySelector("#treeModel");
       const kadomatsu = document.querySelector("#kadomatsuModel");
 
-      let switchTimer = null;
+      let sinkTimer = null;
+      let kadomatsuTimer = null;
+
+      // 地面の位置にクリッピング平面を設定
+      let clippingReady = false;
+
+      function setupClipping() {
+
+        if (clippingReady || !scene.renderer || !tree.getObject3D("mesh")) {
+          return;
+        }
+
+        // Three.jsのクリッピング機能を有効化
+        scene.renderer.localClippingEnabled = true;
+
+        // Z=0を地面として設定
+        const groundPlane = new THREE.Plane(
+          new THREE.Vector3(0, 0, 1),
+          0
+        );
+
+        // ツリーのすべてのパーツに適用
+        tree.object3D.traverse((object) => {
+
+          if (!object.isMesh) return;
+
+          const materials = Array.isArray(object.material)
+            ? object.material
+            : [object.material];
+
+          materials.forEach((material) => {
+
+            if (!material) return;
+
+            material.clippingPlanes = [groundPlane];
+            material.clipShadows = true;
+            material.needsUpdate = true;
+
+          });
+
+        });
+
+        clippingReady = true;
+
+        console.log("Tree clipping enabled!");
+      }
+
+      // モデルと描画機能の準備ができたら設定
+      tree.addEventListener("model-loaded", setupClipping);
+      scene.addEventListener("renderstart", setupClipping);
 
       // マーカーを認識したとき
       target.addEventListener("targetFound", () => {
 
-        clearTimeout(switchTimer);
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
 
         // 両方のモデルを初期位置に戻す
         tree.setAttribute("position", "0 0 0.1");
@@ -94,15 +145,16 @@
         console.log("Christmas tree appeared!");
 
         // 5秒後にツリーが沈み始める
-        switchTimer = setTimeout(() => {
+        sinkTimer = setTimeout(() => {
 
           tree.emit("sink");
+
           console.log("Christmas tree sinking!");
 
         }, 5000);
 
         // 8秒後に門松を表示
-        switchTimer = setTimeout(() => {
+        kadomatsuTimer = setTimeout(() => {
 
           tree.setAttribute("visible", false);
           kadomatsu.setAttribute("visible", true);
@@ -116,7 +168,8 @@
       // マーカーを見失ったとき
       target.addEventListener("targetLost", () => {
 
-        clearTimeout(switchTimer);
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
 
         tree.setAttribute("visible", false);
         kadomatsu.setAttribute("visible", false);
