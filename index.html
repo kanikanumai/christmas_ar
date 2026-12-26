@@ -175,7 +175,7 @@
 
       <div id="newYearText" style="display:none;">
         <span class="greeting">謹賀新年</span>
-        <span class="apology">遅れてすいません</span>
+        <span class="apology">遅れてすいません！</span>
       </div>
     </div>
 
@@ -283,7 +283,7 @@
           createSparkles();
         }, 1200);
 
-        // 10秒後に切り替え開始
+        // 5秒後に切り替え開始
         transitionTimer = setTimeout(() => {
 
           kadomatsu.setAttribute("visible", true);
@@ -299,7 +299,7 @@
           void newYearText.offsetWidth;
           newYearText.classList.add("showText");
 
-          // 5秒後にツリーを非表示、星の発生も停止
+          // 2秒後にツリーを非表示、星の発生も停止
           finishTimer = setTimeout(() => {
 
             clearInterval(sparkleLoopTimer);
@@ -307,9 +307,9 @@
 
             tree.setAttribute("visible", false);
 
-          }, 5000);
+          }, 2000);
 
-        }, 10000);
+        }, 5000);
 
       });
 
