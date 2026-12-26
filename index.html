@@ -299,7 +299,7 @@
           void newYearText.offsetWidth;
           newYearText.classList.add("showText");
 
-          // 1秒後に星の発生を停止
+          // 3秒後にツリーを非表示、星の発生も停止
           finishTimer = setTimeout(() => {
 
             clearInterval(sparkleLoopTimer);
@@ -307,7 +307,7 @@
 
             tree.setAttribute("visible", false);
 
-          }, 1000);
+          }, 3000);
 
         }, 5000);
 
