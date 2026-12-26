@@ -10,6 +10,50 @@
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+
+  <style>
+    #arMessage {
+      position: fixed;
+      z-index: 999;
+      bottom: 12%;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      pointer-events: none;
+      display: none;
+    }
+
+    #christmasText {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(38px, 9vw, 64px);
+      color: #ffe6ae;
+      text-shadow: 2px 3px 5px #243b36;
+    }
+
+    #newYearText {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      color: #fff4d8;
+      text-shadow: 2px 3px 5px #743b2b;
+      font-weight: 900;
+    }
+
+    #newYearText .greeting {
+      display: block;
+      font-size: 38px;
+      color: #ffcf70;
+    }
+
+    #newYearText .apology {
+      display: block;
+      font-size: 27px;
+      margin-top: 8px;
+      color: #ffffff;
+    }
+  </style>
 </head>
 
 <body>
@@ -66,6 +110,16 @@
 
     </a-entity>
 
+    <!-- 文字表示 -->
+    <div id="arMessage">
+      <div id="christmasText">Merry Christmas</div>
+
+      <div id="newYearText" style="display:none;">
+        <span class="greeting">謹賀新年</span>
+        <span class="apology">おくれてすいません！</span>
+      </div>
+    </div>
+
   </a-scene>
 
   <script>
@@ -74,6 +128,10 @@
       const target = document.querySelector("#target");
       const tree = document.querySelector("#treeModel");
       const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      const arMessage = document.querySelector("#arMessage");
+      const christmasText = document.querySelector("#christmasText");
+      const newYearText = document.querySelector("#newYearText");
 
       let transitionTimer = null;
       let finishTimer = null;
@@ -93,6 +151,11 @@
         tree.setAttribute("visible", true);
         kadomatsu.setAttribute("visible", false);
 
+        // クリスマス文字を表示
+        arMessage.style.display = "block";
+        christmasText.style.display = "block";
+        newYearText.style.display = "none";
+
         // 5秒後に切り替え開始
         transitionTimer = setTimeout(() => {
 
@@ -100,6 +163,10 @@
 
           tree.emit("shrink");
           kadomatsu.emit("grow");
+
+          // 正月文字に切り替え
+          christmasText.style.display = "none";
+          newYearText.style.display = "block";
 
           // 3秒後にツリーを非表示
           finishTimer = setTimeout(() => {
@@ -123,6 +190,9 @@
 
         kadomatsu.setAttribute("position", "0 0 0.1");
         kadomatsu.setAttribute("scale", "0 0 0");
+
+        // 文字も消す
+        arMessage.style.display = "none";
 
       });
 
