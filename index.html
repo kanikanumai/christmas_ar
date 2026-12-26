@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -19,21 +20,11 @@
     device-orientation-permission-ui="enabled: false">
 
     <a-assets>
-      <a-asset-item
-        id="treeAsset"
-        src="./Christmas_tree.glb">
-      </a-asset-item>
-
-      <a-asset-item
-        id="kadomatsuAsset"
-        src="./kadomatsu.glb">
-      </a-asset-item>
+      <a-asset-item id="treeAsset" src="./Christmas_tree.glb"></a-asset-item>
+      <a-asset-item id="kadomatsuAsset" src="./kadomatsu.glb"></a-asset-item>
     </a-assets>
 
-    <a-camera
-      position="0 0 0"
-      look-controls="enabled: false">
-    </a-camera>
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
     <a-entity id="target" mindar-image-target="targetIndex: 0">
 
@@ -45,12 +36,13 @@
         scale="0.4 0.4 0.4"
         rotation="-90 180 0"
         visible="false"
-        animation__sink="
-          property: position;
-          to: 0 0 -0.8;
+        animation__shrink="
+          property: scale;
+          from: 0.4 0.4 0.4;
+          to: 0 0 0;
           dur: 3000;
           easing: easeInCubic;
-          startEvents: sink;
+          startEvents: shrink;
           autoplay: false">
       </a-gltf-model>
 
@@ -58,10 +50,18 @@
       <a-gltf-model
         id="kadomatsuModel"
         src="#kadomatsuAsset"
-        position="0.3 0.8 0.1"
-        scale="0.15 0.15 0.15"
+        position="0 0 0.1"
+        scale="0 0 0"
         rotation="-90 180 0"
-        visible="false">
+        visible="false"
+        animation__grow="
+          property: scale;
+          from: 0 0 0;
+          to: 0.15 0.15 0.15;
+          dur: 3000;
+          easing: easeOutCubic;
+          startEvents: grow;
+          autoplay: false">
       </a-gltf-model>
 
     </a-entity>
@@ -75,58 +75,54 @@
       const tree = document.querySelector("#treeModel");
       const kadomatsu = document.querySelector("#kadomatsuModel");
 
-      let sinkTimer = null;
-      let kadomatsuTimer = null;
+      let transitionTimer = null;
+      let finishTimer = null;
 
-      // マーカーを認識したとき
       target.addEventListener("targetFound", () => {
 
-        clearTimeout(sinkTimer);
-        clearTimeout(kadomatsuTimer);
+        clearTimeout(transitionTimer);
+        clearTimeout(finishTimer);
 
-        // 両方のモデルを初期位置に戻す
+        // 初期状態に戻す
         tree.setAttribute("position", "0 0 0.1");
-        kadomatsu.setAttribute("position", "0 0 0.1");
+        tree.setAttribute("scale", "0.4 0.4 0.4");
 
-        // ツリーを表示
+        kadomatsu.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("scale", "0 0 0");
+
         tree.setAttribute("visible", true);
         kadomatsu.setAttribute("visible", false);
 
-        console.log("Christmas tree appeared!");
+        // 5秒後に切り替え開始
+        transitionTimer = setTimeout(() => {
 
-        // 5秒後にツリーが沈み始める
-        sinkTimer = setTimeout(() => {
+          kadomatsu.setAttribute("visible", true);
 
-          tree.emit("sink");
+          tree.emit("shrink");
+          kadomatsu.emit("grow");
 
-          console.log("Christmas tree sinking!");
+          // 3秒後にツリーを非表示
+          finishTimer = setTimeout(() => {
+            tree.setAttribute("visible", false);
+          }, 3000);
 
         }, 5000);
 
-        // 8秒後に門松を表示
-        kadomatsuTimer = setTimeout(() => {
-
-          tree.setAttribute("visible", false);
-          kadomatsu.setAttribute("visible", true);
-
-          console.log("Kadomatsu appeared!");
-
-        }, 8000);
-
       });
 
-      // マーカーを見失ったとき
       target.addEventListener("targetLost", () => {
 
-        clearTimeout(sinkTimer);
-        clearTimeout(kadomatsuTimer);
+        clearTimeout(transitionTimer);
+        clearTimeout(finishTimer);
 
         tree.setAttribute("visible", false);
         kadomatsu.setAttribute("visible", false);
 
-        // 次回認識時のために初期位置へ戻す
         tree.setAttribute("position", "0 0 0.1");
+        tree.setAttribute("scale", "0.4 0.4 0.4");
+
         kadomatsu.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("scale", "0 0 0");
 
       });
 
