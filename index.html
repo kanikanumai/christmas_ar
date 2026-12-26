@@ -198,12 +198,11 @@
 
       let transitionTimer = null;
       let finishTimer = null;
-      let sparkleTimer = null;
+      let sparkleLoopTimer = null;
 
       // 星形のキラキラを発生させる
       function createSparkles() {
 
-        sparkles.innerHTML = "";
         sparkles.style.display = "block";
 
         const colors = [
@@ -238,21 +237,21 @@
           star.style.animationDelay = "0s";
 
           sparkles.appendChild(star);
+
+          // アニメーション終了後に星を片付ける
+          setTimeout(() => {
+            star.remove();
+          }, 1600);
         }
-
-        clearTimeout(sparkleTimer);
-
-        sparkleTimer = setTimeout(() => {
-          sparkles.style.display = "none";
-          sparkles.innerHTML = "";
-        }, 2000);
       }
 
       target.addEventListener("targetFound", () => {
 
         clearTimeout(transitionTimer);
         clearTimeout(finishTimer);
-        clearTimeout(sparkleTimer);
+        clearInterval(sparkleLoopTimer);
+
+        sparkleLoopTimer = null;
 
         sparkles.style.display = "none";
         sparkles.innerHTML = "";
@@ -276,11 +275,16 @@
         void christmasText.offsetWidth;
         christmasText.classList.add("showText");
 
+        // ツリー出現と同時に星を発生させる
+        createSparkles();
+
+        // 0.35秒ごとに星を発生させ続ける
+        sparkleLoopTimer = setInterval(() => {
+          createSparkles();
+        }, 350);
+
         // 5秒後に切り替え開始
         transitionTimer = setTimeout(() => {
-
-          // キラキラ発生
-          createSparkles();
 
           kadomatsu.setAttribute("visible", true);
 
@@ -295,9 +299,14 @@
           void newYearText.offsetWidth;
           newYearText.classList.add("showText");
 
-          // 3秒後にツリーを非表示
+          // 3秒後にツリーを非表示、星の発生も停止
           finishTimer = setTimeout(() => {
+
+            clearInterval(sparkleLoopTimer);
+            sparkleLoopTimer = null;
+
             tree.setAttribute("visible", false);
+
           }, 3000);
 
         }, 5000);
@@ -308,7 +317,9 @@
 
         clearTimeout(transitionTimer);
         clearTimeout(finishTimer);
-        clearTimeout(sparkleTimer);
+        clearInterval(sparkleLoopTimer);
+
+        sparkleLoopTimer = null;
 
         tree.setAttribute("visible", false);
         kadomatsu.setAttribute("visible", false);
