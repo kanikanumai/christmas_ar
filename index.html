@@ -112,51 +112,6 @@
       }
     }
 
-    /* 門松の後光 */
-    #halo {
-      position: fixed;
-      inset: 0;
-      z-index: 998;
-      pointer-events: none;
-      display: none;
-      opacity: 0;
-      background:
-        radial-gradient(
-          circle at center,
-          rgba(255, 255, 220, 0.9) 0%,
-          rgba(255, 220, 130, 0.5) 18%,
-          rgba(255, 200, 80, 0.15) 38%,
-          transparent 55%
-        ),
-        repeating-conic-gradient(
-          from 0deg at center,
-          transparent 0deg 8deg,
-          rgba(255, 220, 130, 0.55) 9deg 11deg,
-          transparent 12deg 20deg
-        );
-    }
-
-    .showHalo {
-      animation: haloReveal 2.2s ease-out forwards;
-    }
-
-    @keyframes haloReveal {
-      0% {
-        opacity: 0;
-        transform: scale(0.3) rotate(0deg);
-      }
-      25% {
-        opacity: 1;
-      }
-      65% {
-        opacity: 0.8;
-      }
-      100% {
-        opacity: 0;
-        transform: scale(1.2) rotate(18deg);
-      }
-    }
-
   </style>
 </head>
 
@@ -226,9 +181,6 @@
 
   </a-scene>
 
-  <!-- 後光表示エリア -->
-  <div id="halo"></div>
-
   <!-- キラキラ表示エリア -->
   <div id="sparkles"></div>
 
@@ -243,12 +195,10 @@
       const christmasText = document.querySelector("#christmasText");
       const newYearText = document.querySelector("#newYearText");
       const sparkles = document.querySelector("#sparkles");
-      const halo = document.querySelector("#halo");
 
       let transitionTimer = null;
       let finishTimer = null;
       let sparkleLoopTimer = null;
-      let haloTimer = null;
 
       // 星形のキラキラを発生させる
       function createSparkles() {
@@ -295,38 +245,16 @@
         }
       }
 
-      // 後光を表示する
-      function showHalo() {
-
-        halo.style.display = "block";
-        halo.classList.remove("showHalo");
-
-        void halo.offsetWidth;
-
-        halo.classList.add("showHalo");
-
-        clearTimeout(haloTimer);
-
-        haloTimer = setTimeout(() => {
-          halo.style.display = "none";
-          halo.classList.remove("showHalo");
-        }, 2300);
-      }
-
       target.addEventListener("targetFound", () => {
 
         clearTimeout(transitionTimer);
         clearTimeout(finishTimer);
         clearInterval(sparkleLoopTimer);
-        clearTimeout(haloTimer);
 
         sparkleLoopTimer = null;
 
         sparkles.style.display = "none";
         sparkles.innerHTML = "";
-
-        halo.style.display = "none";
-        halo.classList.remove("showHalo");
 
         // 初期状態に戻す
         tree.setAttribute("position", "0 0 0.1");
@@ -350,10 +278,10 @@
         // ツリー出現と同時に星を発生させる
         createSparkles();
 
-        // 0.7秒ごとに星を発生させ続ける
+        // 0.35秒ごとに星を発生させ続ける
         sparkleLoopTimer = setInterval(() => {
           createSparkles();
-        }, 700);
+        }, 350);
 
         // 5秒後に切り替え開始
         transitionTimer = setTimeout(() => {
@@ -371,7 +299,7 @@
           void newYearText.offsetWidth;
           newYearText.classList.add("showText");
 
-          // 3秒後にツリーを非表示、星の発生も停止
+          // 1秒後に星の発生を停止
           finishTimer = setTimeout(() => {
 
             clearInterval(sparkleLoopTimer);
@@ -379,10 +307,7 @@
 
             tree.setAttribute("visible", false);
 
-            // 門松完成時に後光を表示
-            showHalo();
-
-          }, 3000);
+          }, 1000);
 
         }, 5000);
 
@@ -393,7 +318,6 @@
         clearTimeout(transitionTimer);
         clearTimeout(finishTimer);
         clearInterval(sparkleLoopTimer);
-        clearTimeout(haloTimer);
 
         sparkleLoopTimer = null;
 
@@ -406,5 +330,15 @@
         kadomatsu.setAttribute("position", "0 0 0.1");
         kadomatsu.setAttribute("scale", "0 0 0");
 
-        // 文字・星・後光も消す
-        arMessage.style.display = "n
+        // 文字と星も消す
+        arMessage.style.display = "none";
+        sparkles.style.display = "none";
+        sparkles.innerHTML = "";
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
