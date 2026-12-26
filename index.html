@@ -70,6 +70,48 @@
       animation: floatIn 1.2s ease-out both;
     }
 
+    /* キラキラの表示エリア */
+    #sparkles {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: none;
+      overflow: hidden;
+      display: none;
+    }
+
+    /* 星の基本デザイン */
+    .sparkle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      font-size: 25px;
+      opacity: 0;
+      animation: sparkleBurst 1.5s ease-out forwards;
+      text-shadow: 0 0 8px currentColor;
+    }
+
+    /* 星が外側に広がって消える */
+    @keyframes sparkleBurst {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform:
+          translate(
+            calc(-50% + var(--dx)),
+            calc(-50% + var(--dy))
+          )
+          scale(0.2)
+          rotate(180deg);
+      }
+    }
+
   </style>
 </head>
 
@@ -139,6 +181,9 @@
 
   </a-scene>
 
+  <!-- キラキラ表示エリア -->
+  <div id="sparkles"></div>
+
   <script>
     document.addEventListener("DOMContentLoaded", () => {
 
@@ -149,14 +194,69 @@
       const arMessage = document.querySelector("#arMessage");
       const christmasText = document.querySelector("#christmasText");
       const newYearText = document.querySelector("#newYearText");
+      const sparkles = document.querySelector("#sparkles");
 
       let transitionTimer = null;
       let finishTimer = null;
+      let sparkleTimer = null;
+
+      // 星形のキラキラを発生させる
+      function createSparkles() {
+
+        sparkles.innerHTML = "";
+        sparkles.style.display = "block";
+
+        const colors = [
+          "#ffd166",
+          "#fff0c2",
+          "#ff9f43",
+          "#f8d878"
+        ];
+
+        for (let i = 0; i < 24; i++) {
+
+          const star = document.createElement("span");
+
+          star.className = "sparkle";
+          star.textContent = "✦";
+
+          const angle = Math.random() * Math.PI * 2;
+          const distance = 70 + Math.random() * 150;
+
+          const dx = Math.cos(angle) * distance;
+          const dy = Math.sin(angle) * distance;
+
+          star.style.setProperty("--dx", dx + "px");
+          star.style.setProperty("--dy", dy + "px");
+
+          star.style.color =
+            colors[Math.floor(Math.random() * colors.length)];
+
+          star.style.fontSize =
+            (14 + Math.random() * 18) + "px";
+
+          star.style.animationDelay =
+            (Math.random() * 0.25) + "s";
+
+          sparkles.appendChild(star);
+        }
+
+        clearTimeout(sparkleTimer);
+
+        sparkleTimer = setTimeout(() => {
+          sparkles.style.display = "none";
+          sparkles.innerHTML = "";
+        }, 2000);
+      }
 
       target.addEventListener("targetFound", () => {
 
         clearTimeout(transitionTimer);
         clearTimeout(finishTimer);
+        clearTimeout(sparkleTimer);
+
+        sparkles.style.display = "none";
+        sparkles.innerHTML = "";
 
         // 初期状態に戻す
         tree.setAttribute("position", "0 0 0.1");
@@ -179,6 +279,9 @@
 
         // 5秒後に切り替え開始
         transitionTimer = setTimeout(() => {
+
+          // キラキラ発生
+          createSparkles();
 
           kadomatsu.setAttribute("visible", true);
 
@@ -206,6 +309,7 @@
 
         clearTimeout(transitionTimer);
         clearTimeout(finishTimer);
+        clearTimeout(sparkleTimer);
 
         tree.setAttribute("visible", false);
         kadomatsu.setAttribute("visible", false);
@@ -216,8 +320,10 @@
         kadomatsu.setAttribute("position", "0 0 0.1");
         kadomatsu.setAttribute("scale", "0 0 0");
 
-        // 文字も消す
+        // 文字と星も消す
         arMessage.style.display = "none";
+        sparkles.style.display = "none";
+        sparkles.innerHTML = "";
 
       });
 
