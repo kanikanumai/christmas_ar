@@ -1,4 +1,750 @@
+2026.09.05 土曜日
+11:56 Shino ウズベキスタン_こまわり_compressed (6).pdf
+22:53 Shino 画像
+22:54 Shino 画像
+2026.10.30 金曜日
+00:24 Shino https://asia-kobo.com/c/0000000834/0000001325/0000000995/eg84264?gad_source=1&gad_campaignid=20964700263&gclid=Cj0KCQjw3YvXBhCDARIsAKB-ox-qSNQ0EWgRqPmTQUIZ7UnMuSizEFIbTS_q4D9eKREL8W-4dxcb30EaAp7dEALw_wcB
+18:24 Shino スミノエ　ショールーム
+2026.11.13 金曜日
+15:03 Shino https://docs.google.com/spreadsheets/d/1D0O9Vmo35tNWGp2bPXyxubIZ_Q45cX6O/edit?usp=drive_link&ouid=108335487494916666134&rtpof=true&sd=true
+2026.11.22 日曜日
+00:03 Shino 社会人						出席計	講演会	オンライン	懇親会			
+	参加					出席計	68	28	76	*講演者２名、幹事代9人含む		
+	未定					保留計	5	3	1			
+	不参加					欠席計	49	91	45			
+学生							講演会	オンライン	懇親会			
+	参加						29	0	29			
+	未定						0	0	0			
+	不参加						1	30	1			
+合計							講演会	オンライン	懇親会			
+	参加						97	28	105	*先生入れてないので人数的には＋１		
+	未定						5	3	1			
+	不参加						50	121	46			
+00:04 Shino 画像
+2026.12.24 木曜日
+22:52 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>Christmas AR Test</title>
+
+  <!-- ① A-Frame：AR空間を表示する -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <!-- ② MindAR：画像を認識する -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <!-- ③ AR画面の設定 -->
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    embedded
+    color-space="sRGB"
+    renderer="colorManagement: true"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <!-- ④ スマホのカメラ -->
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+    <!-- ================================= -->
+    <!-- ⑤ ARオブジェクト：後で差し替える -->
+    <!-- ================================= -->
+
+    <a-entity mindar-image-target="targetIndex: 0">
+
+      <!-- テスト用の青い箱 -->
+      <a-box
+        position="0 0 0.15"
+        width="0.2"
+        height="0.2"
+        depth="0.2"
+        color="#0077FF">
+      </a-box>
+
+      <!-- 認識確認用の文字 -->
+      <a-text
+        value="TARGET FOUND!"
+        position="-0.35 -0.25 0.1"
+        color="red"
+        width="1">
+      </a-text>
+
+    </a-entity>
+
+    <!-- ================================= -->
+    <!-- ⑤ ARオブジェクト終了 -->
+    <!-- ================================= -->
+
+  </a-scene>
+
+</body>
+</html>
+
+23:01 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>Christmas AR Test</title>
+
+  <!-- ================================= -->
+  <!-- ① ライブラリの読み込み -->
+  <!-- ================================= -->
+
+  <!-- AR空間を表示するライブラリ -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <!-- カードの画像を認識するライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+
+  <!-- ================================= -->
+  <!-- ② 画面サイズ・カメラ表示の設定 -->
+  <!-- ================================= -->
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: black;
+    }
+
+    a-scene {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* カメラ映像を画面全体に表示 */
+    .mindar-ui-overlay {
+      display: none;
+    }
+  </style>
+
+</head>
+
+
+<body>
+
+  <!-- ================================= -->
+  <!-- ③ AR画面の設定 -->
+  <!-- ================================= -->
+
+  <a-scene
+    mindar-image="
+      imageTargetSrc: ./targets.mind;
+      autoStart: true;
+    "
+    embedded
+    color-space="sRGB"
+    renderer="colorManagement: true"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+
+    <!-- ================================= -->
+    <!-- ④ スマホのカメラ -->
+    <!-- ================================= -->
+
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+
+    <!-- ================================= -->
+    <!-- ⑤ ARオブジェクト表示エリア -->
+    <!-- ★★★ 将来ここを差し替える ★★★ -->
+    <!-- ================================= -->
+
+    <a-entity mindar-image-target="targetIndex: 0">
+
+      <!-- 仮のテストオブジェクト：青い箱 -->
+      <a-box
+        position="0 0 0.15"
+        width="0.2"
+        height="0.2"
+        depth="0.2"
+        color="#0077FF">
+      </a-box>
+
+
+      <!-- 画像認識が成功したことを示す文字 -->
+      <a-text
+        value="TARGET FOUND!"
+        position="-0.35 -0.25 0.1"
+        color="red"
+        width="1">
+      </a-text>
+
+    </a-entity>
+
+    <!-- ================================= -->
+    <!-- ⑤ ARオブジェクト表示エリア終了 -->
+    <!-- ================================= -->
+
+
+  </a-scene>
+
+</body>
+</html>
+
+23:08 Shino <!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR Test</title>
+
+  <!-- MindAR本体 -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <!-- MindARとA-Frameの連携 -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+    <a-entity mindar-image-target="targetIndex: 0">
+
+      <a-box
+        position="0 0 0.15"
+        width="0.2"
+        height="0.2"
+        depth="0.2"
+        color="#0077FF">
+      </a-box>
+
+      <a-text
+        value="TARGET FOUND!"
+        position="-0.35 -0.25 0.1"
+        color="red"
+        width="1">
+      </a-text>
+
+    </a-entity>
+
+  </a-scene>
+
+</body>
+</html>
+2026.12.25 金曜日
+09:24 Shino 画像
+11:27 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR</title>
+
+  <!-- MindAR本体 -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <!-- MindARとA-Frameの連携 -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <!-- 3Dモデルの読み込み -->
+    <a-assets>
+      <a-asset-item
+        id="treeAsset"
+        src="./Christmas_tree.glb">
+      </a-asset-item>
+
+      <a-asset-item
+        id="kadomatsuAsset"
+        src="./kadomatsu.glb">
+      </a-asset-item>
+    </a-assets>
+
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+    <!-- ARマーカー認識時の表示 -->
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.05 0.05 0.05"
+        visible="false">
+      </a-gltf-model>
+
+      <!-- 門松：最初は非表示 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
+        scale="0.05 0.05 0.05"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+
+  </a-scene>
+
+  <!-- 表示切り替えの処理 -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let switchTimer = null;
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(switchTimer);
+
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        console.log("Christmas tree appeared!");
+
+        // 10秒後に門松へ切り替え
+        switchTimer = setTimeout(() => {
+
+          tree.setAttribute("visible", false);
+          kadomatsu.setAttribute("visible", true);
+
+          console.log("Kadomatsu appeared!");
+
+        }, 10000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(switchTimer);
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+
+23:36 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR</title>
+
+  <!-- MindAR本体 -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <!-- MindARとA-Frameの連携 -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <!-- 3Dモデルの読み込み -->
+    <a-assets>
+      <a-asset-item
+        id="treeAsset"
+        src="./Christmas_tree.glb">
+      </a-asset-item>
+
+      <a-asset-item
+        id="kadomatsuAsset"
+        src="./kadomatsu.glb">
+      </a-asset-item>
+    </a-assets>
+
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+    <!-- ARマーカー認識時の表示 -->
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 0 0"
+        visible="false">
+      </a-gltf-model>
+
+      <!-- 門松 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
+        scale="0.15 0.15 0.15"
+        rotation="-90 0 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+
+  </a-scene>
+
+  <!-- 表示切り替えの処理 -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let switchTimer = null;
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(switchTimer);
+
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        console.log("Christmas tree appeared!");
+
+        // 10秒後に門松へ切り替え
+        switchTimer = setTimeout(() => {
+
+          tree.setAttribute("visible", false);
+          kadomatsu.setAttribute("visible", true);
+
+          console.log("Kadomatsu appeared!");
+
+        }, 10000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(switchTimer);
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+
+23:41 Shino <!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR</title>
+
+  <!-- MindAR本体 -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <!-- MindARとA-Frameの連携 -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <!-- 3Dモデルの読み込み -->
+    <a-assets>
+      <a-asset-item
+        id="treeAsset"
+        src="./Christmas_tree.glb">
+      </a-asset-item>
+
+      <a-asset-item
+        id="kadomatsuAsset"
+        src="./kadomatsu.glb">
+      </a-asset-item>
+    </a-assets>
+
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+    <!-- ARマーカー認識時の表示 -->
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+      <!-- 門松 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+
+  </a-scene>
+
+  <!-- 表示切り替えの処理 -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let switchTimer = null;
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(switchTimer);
+
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        console.log("Christmas tree appeared!");
+
+        // 10秒後に門松へ切り替え
+        switchTimer = setTimeout(() => {
+
+          tree.setAttribute("visible", false);
+          kadomatsu.setAttribute("visible", true);
+
+          console.log("Kadomatsu appeared!");
+
+        }, 10000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(switchTimer);
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+23:52 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item
+        id="treeAsset"
+        src="./Christmas_tree.glb">
+      </a-asset-item>
+
+      <a-asset-item
+        id="kadomatsuAsset"
+        src="./kadomatsu.glb">
+      </a-asset-item>
+    </a-assets>
+
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false"
+        animation__sink="
+          property: position;
+          to: 0 -0.3 0.1;
+          dur: 3000;
+          easing: easeInCubic;
+          startEvents: sink;
+          autoplay: false">
+      </a-gltf-model>
+
+      <!-- 門松 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let switchTimer = null;
+
+      // ツリーが沈み終わったとき
+      tree.addEventListener("animationcomplete__sink", () => {
+        tree.setAttribute("visible", false);
+        console.log("Christmas tree disappeared!");
+      });
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(switchTimer);
+
+        // ツリーの位置を初期化
+        tree.setAttribute("position", "0 0 0.1");
+
+        // 表示
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        console.log("Christmas tree appeared!");
+
+        // 5秒後に沈み始める
+        switchTimer = setTimeout(() => {
+
+          tree.emit("sink");
+          console.log("Christmas tree sinking!");
+
+        }, 5000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(switchTimer);
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+        // 次回認識時のために位置を戻す
+        tree.setAttribute("position", "0 0 0.1");
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+
+23:58 Shino 
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -59,7 +805,517 @@
       <a-gltf-model
         id="kadomatsuModel"
         src="#kadomatsuAsset"
-        position="100 0 0"
+        position="0 0 0.1"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let switchTimer = null;
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(switchTimer);
+
+        // 両方のモデルを初期位置に戻す
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+        // ツリーを表示
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        console.log("Christmas tree appeared!");
+
+        // 5秒後にツリーが沈み始める
+        switchTimer = setTimeout(() => {
+
+          tree.emit("sink");
+          console.log("Christmas tree sinking!");
+
+        }, 5000);
+
+        // 8秒後に門松を表示
+        switchTimer = setTimeout(() => {
+
+          tree.setAttribute("visible", false);
+          kadomatsu.setAttribute("visible", true);
+
+          console.log("Kadomatsu appeared!");
+
+        }, 8000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(switchTimer);
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+        // 次回認識時のために初期位置へ戻す
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+
+2026.12.26 土曜日
+00:06 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item
+        id="treeAsset"
+        src="./Christmas_tree.glb">
+      </a-asset-item>
+
+      <a-asset-item
+        id="kadomatsuAsset"
+        src="./kadomatsu.glb">
+      </a-asset-item>
+    </a-assets>
+
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false"
+        animation__sink="
+          property: position;
+          to: 0 0 -0.8;
+          dur: 3000;
+          easing: easeInCubic;
+          startEvents: sink;
+          autoplay: false">
+      </a-gltf-model>
+
+      <!-- 門松 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const scene = document.querySelector("a-scene");
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let sinkTimer = null;
+      let kadomatsuTimer = null;
+
+      // 地面の位置にクリッピング平面を設定
+      let clippingReady = false;
+
+      function setupClipping() {
+
+        if (clippingReady || !scene.renderer || !tree.getObject3D("mesh")) {
+          return;
+        }
+
+        // Three.jsのクリッピング機能を有効化
+        scene.renderer.localClippingEnabled = true;
+
+        // Z=0を地面として設定
+        const groundPlane = new THREE.Plane(
+          new THREE.Vector3(0, 0, 1),
+          0
+        );
+
+        // ツリーのすべてのパーツに適用
+        tree.object3D.traverse((object) => {
+
+          if (!object.isMesh) return;
+
+          const materials = Array.isArray(object.material)
+            ? object.material
+            : [object.material];
+
+          materials.forEach((material) => {
+
+            if (!material) return;
+
+            material.clippingPlanes = [groundPlane];
+            material.clipShadows = true;
+            material.needsUpdate = true;
+
+          });
+
+        });
+
+        clippingReady = true;
+
+        console.log("Tree clipping enabled!");
+      }
+
+      // モデルと描画機能の準備ができたら設定
+      tree.addEventListener("model-loaded", setupClipping);
+      scene.addEventListener("renderstart", setupClipping);
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
+
+        // 両方のモデルを初期位置に戻す
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+        // ツリーを表示
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        console.log("Christmas tree appeared!");
+
+        // 5秒後にツリーが沈み始める
+        sinkTimer = setTimeout(() => {
+
+          tree.emit("sink");
+
+          console.log("Christmas tree sinking!");
+
+        }, 5000);
+
+        // 8秒後に門松を表示
+        kadomatsuTimer = setTimeout(() => {
+
+          tree.setAttribute("visible", false);
+          kadomatsu.setAttribute("visible", true);
+
+          console.log("Kadomatsu appeared!");
+
+        }, 8000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+        // 次回認識時のために初期位置へ戻す
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+
+00:15 Shino <!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item
+        id="treeAsset"
+        src="./Christmas_tree.glb">
+      </a-asset-item>
+
+      <a-asset-item
+        id="kadomatsuAsset"
+        src="./kadomatsu.glb">
+      </a-asset-item>
+    </a-assets>
+
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false"
+        animation__sink="
+          property: position;
+          to: 0 0 -0.8;
+          dur: 3000;
+          easing: easeInCubic;
+          startEvents: sink;
+          autoplay: false">
+      </a-gltf-model>
+
+      <!-- 門松 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const scene = document.querySelector("a-scene");
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let sinkTimer = null;
+      let kadomatsuTimer = null;
+
+      // 地面の位置にクリッピング平面を設定
+      let clippingReady = false;
+
+      function setupClipping() {
+
+        if (clippingReady || !scene.renderer || !tree.getObject3D("mesh")) {
+          return;
+        }
+
+        // Three.jsのクリッピング機能を有効化
+        scene.renderer.localClippingEnabled = true;
+
+        // Z=0を地面として設定
+        const groundPlane = new THREE.Plane(
+          new THREE.Vector3(0, 0, -1),
+          0
+        );
+
+        // ツリーのすべてのパーツに適用
+        tree.object3D.traverse((object) => {
+
+          if (!object.isMesh) return;
+
+          const materials = Array.isArray(object.material)
+            ? object.material
+            : [object.material];
+
+          materials.forEach((material) => {
+
+            if (!material) return;
+
+            material.clippingPlanes = [groundPlane];
+            material.clipShadows = true;
+            material.needsUpdate = true;
+
+          });
+
+        });
+
+        clippingReady = true;
+
+        console.log("Tree clipping enabled!");
+      }
+
+      // モデルと描画機能の準備ができたら設定
+      tree.addEventListener("model-loaded", setupClipping);
+      scene.addEventListener("renderstart", setupClipping);
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
+
+        // 両方のモデルを初期位置に戻す
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+        // ツリーを表示
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        console.log("Christmas tree appeared!");
+
+        // 5秒後にツリーが沈み始める
+        sinkTimer = setTimeout(() => {
+
+          tree.emit("sink");
+
+          console.log("Christmas tree sinking!");
+
+        }, 5000);
+
+        // 8秒後に門松を表示
+        kadomatsuTimer = setTimeout(() => {
+
+          tree.setAttribute("visible", false);
+          kadomatsu.setAttribute("visible", true);
+
+          console.log("Kadomatsu appeared!");
+
+        }, 8000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+        // 次回認識時のために初期位置へ戻す
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+00:17 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item
+        id="treeAsset"
+        src="./Christmas_tree.glb">
+      </a-asset-item>
+
+      <a-asset-item
+        id="kadomatsuAsset"
+        src="./kadomatsu.glb">
+      </a-asset-item>
+    </a-assets>
+
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false"
+        animation__sink="
+          property: position;
+          to: 0 0 -0.8;
+          dur: 3000;
+          easing: easeInCubic;
+          startEvents: sink;
+          autoplay: false">
+      </a-gltf-model>
+
+      <!-- 門松 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
         scale="0.15 0.15 0.15"
         rotation="-90 180 0"
         visible="false">
@@ -126,8 +1382,1924 @@
         kadomatsu.setAttribute("visible", false);
 
         // 次回認識時のために初期位置へ戻す
-        tree.setAttribute("position", "10 0 0.1");
+        tree.setAttribute("position", "0 0 0.1");
         kadomatsu.setAttribute("position", "0 0 0.1");
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+
+00:20 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item id="treeAsset" src="./Christmas_tree.glb"></a-asset-item>
+      <a-asset-item id="kadomatsuAsset" src="./kadomatsu.glb"></a-asset-item>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- 地面マスク -->
+      <a-plane
+        id="groundMask"
+        position="0 0 0"
+        rotation="0 0 0"
+        width="1"
+        height="1"
+        material="color: #ffffff; transparent: true; opacity: 0; depthWrite: true; side: double">
+      </a-plane>
+
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false"
+        animation__sink="
+          property: position;
+          to: 0 0 -0.8;
+          dur: 3000;
+          easing: easeInCubic;
+          startEvents: sink;
+          autoplay: false">
+      </a-gltf-model>
+
+      <!-- 門松 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+      const ground = document.querySelector("#groundMask");
+
+      let sinkTimer = null;
+      let kadomatsuTimer = null;
+
+      // 地面マスクの描画設定
+      function setupGroundMask() {
+
+        if (!ground.object3D) return;
+
+        const mesh = ground.getObject3D("mesh");
+        if (!mesh) return;
+
+        mesh.renderOrder = 1;
+
+        mesh.material.depthTest = true;
+        mesh.material.depthWrite = true;
+        mesh.material.colorWrite = false;
+        mesh.material.transparent = false;
+
+        console.log("Ground mask ready!");
+      }
+
+      ground.addEventListener("loaded", setupGroundMask);
+      ground.addEventListener("object3dset", setupGroundMask);
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
+
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        setupGroundMask();
+
+        sinkTimer = setTimeout(() => {
+          tree.emit("sink");
+        }, 5000);
+
+        kadomatsuTimer = setTimeout(() => {
+          tree.setAttribute("visible", false);
+          kadomatsu.setAttribute("visible", true);
+        }, 8000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+
+00:32 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item id="treeAsset" src="./Christmas_tree.glb"></a-asset-item>
+      <a-asset-item id="kadomatsuAsset" src="./kadomatsu.glb"></a-asset-item>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- 地面マスク -->
+      <a-plane
+        id="groundMask"
+        position="0 0 0"
+        rotation="0 0 0"
+        width="1"
+        height="1"
+        material="color: #ffffff; transparent: true; opacity: 0; depthWrite: true; side: double">
+      </a-plane>
+
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false"
+        animation__sink="
+          property: position;
+          to: 0 0 -0.8;
+          dur: 3000;
+          easing: easeInCubic;
+          startEvents: sink;
+          autoplay: false">
+      </a-gltf-model>
+
+      <!-- 門松 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+      const ground = document.querySelector("#groundMask");
+
+      let sinkTimer = null;
+      let kadomatsuTimer = null;
+
+      // 地面マスクの描画設定
+      function setupGroundMask() {
+
+        if (!ground.object3D) return;
+
+        const mesh = ground.getObject3D("mesh");
+        if (!mesh) return;
+
+        mesh.renderOrder = 1;
+
+        mesh.material.depthTest = true;
+        mesh.material.depthWrite = true;
+        mesh.material.colorWrite = false;
+        mesh.material.transparent = false;
+
+        console.log("Ground mask ready!");
+      }
+
+      ground.addEventListener("loaded", setupGroundMask);
+      ground.addEventListener("object3dset", setupGroundMask);
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
+
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        setupGroundMask();
+
+        sinkTimer = setTimeout(() => {
+          tree.emit("sink");
+        }, 5000);
+
+        kadomatsuTimer = setTimeout(() => {
+          tree.setAttribute("visible", false);
+          kadomatsu.setAttribute("visible", true);
+        }, 8000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+
+00:38 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item id="treeAsset" src="./Christmas_tree.glb"></a-asset-item>
+      <a-asset-item id="kadomatsuAsset" src="./kadomatsu.glb"></a-asset-item>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+      <!-- 門松 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 -0.8"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let startTimer = null;
+      let animationFrame = null;
+
+      // モデル全体の透明度を変更
+      function setOpacity(model, opacity) {
+
+        if (!model.getObject3D("mesh")) return;
+
+        model.object3D.traverse((object) => {
+
+          if (!object.isMesh) return;
+
+          const materials = Array.isArray(object.material)
+            ? object.material
+            : [object.material];
+
+          materials.forEach((material) => {
+
+            if (!material) return;
+
+            material.transparent = true;
+            material.opacity = opacity;
+            material.depthWrite = opacity >= 0.999;
+            material.needsUpdate = true;
+
+          });
+
+        });
+      }
+
+      // 位置と透明度を初期化
+      function resetModels() {
+
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 -0.8");
+
+        setOpacity(tree, 1);
+        setOpacity(kadomatsu, 0);
+
+      }
+
+      // ツリーから門松への切り替え
+      function startTransition() {
+
+        const duration = 3000;
+        const startTime = performance.now();
+
+        function animate(now) {
+
+          const progress = Math.min(
+            (now - startTime) / duration,
+            1
+          );
+
+          // なめらかな加速・減速
+          const eased = progress * progress * (3 - 2 * progress);
+
+          // ツリーは下がりながら消える
+          tree.setAttribute(
+            "position",
+            `0 0 ${0.1 - 0.9 * eased}`
+          );
+
+          setOpacity(tree, 1 - eased);
+
+          // 門松は下から上がりながら現れる
+          kadomatsu.setAttribute(
+            "position",
+            `0 0 ${-0.8 + 0.9 * eased}`
+          );
+
+          setOpacity(kadomatsu, eased);
+
+          if (progress < 1) {
+
+            animationFrame = requestAnimationFrame(animate);
+
+          } else {
+
+            tree.setAttribute("visible", false);
+            tree.setAttribute("position", "0 0 0.1");
+            kadomatsu.setAttribute("position", "0 0 0.1");
+
+            setOpacity(tree, 1);
+            setOpacity(kadomatsu, 1);
+
+          }
+
+        }
+
+        animationFrame = requestAnimationFrame(animate);
+
+      }
+
+      // GLB読み込み完了時
+      tree.addEventListener("model-loaded", () => {
+        setOpacity(tree, 1);
+      });
+
+      kadomatsu.addEventListener("model-loaded", () => {
+        setOpacity(kadomatsu, 0);
+      });
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(startTimer);
+
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+
+        resetModels();
+
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", true);
+
+        // 5秒後に切り替え開始
+        startTimer = setTimeout(() => {
+          startTransition();
+        }, 5000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(startTimer);
+
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+        resetModels();
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+
+00:41 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas AR</title>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item id="treeAsset" src="./Christmas_tree.glb"></a-asset-item>
+      <a-asset-item id="kadomatsuAsset" src="./kadomatsu.glb"></a-asset-item>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false"
+        animation__sink="
+          property: position;
+          to: 0 0 -0.8;
+          dur: 3000;
+          easing: easeInCubic;
+          startEvents: sink;
+          autoplay: false">
+      </a-gltf-model>
+
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let sinkTimer = null;
+      let kadomatsuTimer = null;
+
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
+
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        sinkTimer = setTimeout(() => {
+          tree.emit("sink");
+        }, 5000);
+
+        kadomatsuTimer = setTimeout(() => {
+          tree.setAttribute("visible", false);
+          kadomatsu.setAttribute("visible", true);
+        }, 8000);
+
+      });
+
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+      });
+
+    });
+  </script>
+</body>
+</html>
+
+00:48 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas AR</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item id="treeAsset" src="./Christmas_tree.glb"></a-asset-item>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+
+      let fadeTimer = null;
+      let animationFrame = null;
+      let materials = [];
+
+      // GLBの読み込みが完了したらマテリアルを取得
+      tree.addEventListener("model-loaded", () => {
+
+        materials = [];
+
+        tree.object3D.traverse((object) => {
+
+          if (!object.isMesh) return;
+
+          const list = Array.isArray(object.material)
+            ? object.material
+            : [object.material];
+
+          list.forEach((material) => {
+
+            if (!material) return;
+
+            material.transparent = true;
+            material.opacity = 1;
+            material.depthWrite = true;
+            material.needsUpdate = true;
+
+            materials.push(material);
+
+          });
+
+        });
+
+        console.log("Tree materials:", materials.length);
+
+      });
+
+      // 透明度を変更
+      function changeOpacity(value) {
+
+        materials.forEach((material) => {
+          material.opacity = value;
+        });
+
+      }
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(fadeTimer);
+
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+
+        tree.setAttribute("position", "0 0 0.1");
+        changeOpacity(1);
+        tree.setAttribute("visible", true);
+
+        fadeTimer = setTimeout(() => {
+
+          const startTime = performance.now();
+
+          function fade(now) {
+
+            const progress = Math.min(
+              (now - startTime) / 3000,
+              1
+            );
+
+            changeOpacity(1 - progress);
+
+            if (progress < 1) {
+              animationFrame = requestAnimationFrame(fade);
+            } else {
+              animationFrame = null;
+            }
+
+          }
+
+          animationFrame = requestAnimationFrame(fade);
+
+        }, 5000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(fadeTimer);
+
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+
+        changeOpacity(1);
+        tree.setAttribute("visible", false);
+        tree.setAttribute("position", "0 0 0.1");
+
+      });
+
+    });
+  </script>
+</body>
+</html>
+
+00:53 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas AR</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item id="treeAsset" src="./Christmas_tree.glb"></a-asset-item>
+      <a-asset-item id="kadomatsuAsset" src="./kadomatsu.glb"></a-asset-item>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+      <!-- 門松 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 -0.8"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let treeMaterials = [];
+      let kadomatsuMaterials = [];
+
+      let startTimer = null;
+      let animationFrame = null;
+
+      // GLBのマテリアルを取得して透明化に備える
+      function prepareModel(model, materialList) {
+
+        model.object3D.traverse((object) => {
+
+          if (!object.isMesh) return;
+
+          const list = Array.isArray(object.material)
+            ? object.material
+            : [object.material];
+
+          list.forEach((material) => {
+
+            if (!material || materialList.includes(material)) return;
+
+            material.transparent = true;
+            material.opacity = 1;
+            material.needsUpdate = true;
+
+            materialList.push(material);
+
+          });
+
+        });
+
+      }
+
+      // 透明度を変更
+      function changeOpacity(materialList, value) {
+
+        materialList.forEach((material) => {
+          material.opacity = value;
+        });
+
+      }
+
+      // モデル読み込み完了
+      tree.addEventListener("model-loaded", () => {
+        prepareModel(tree, treeMaterials);
+        changeOpacity(treeMaterials, 1);
+        console.log("Tree loaded");
+      });
+
+      kadomatsu.addEventListener("model-loaded", () => {
+        prepareModel(kadomatsu, kadomatsuMaterials);
+        changeOpacity(kadomatsuMaterials, 1);
+        console.log("Kadomatsu loaded");
+      });
+
+      // 初期状態に戻す
+      function resetModels() {
+
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 -0.8");
+
+        changeOpacity(treeMaterials, 1);
+        changeOpacity(kadomatsuMaterials, 0);
+
+      }
+
+      // ツリーから門松への切り替え
+      function startTransition() {
+
+        const duration = 3000;
+        const startTime = performance.now();
+
+        // 門松を表示しておく
+        kadomatsu.setAttribute("visible", true);
+
+        function animate(now) {
+
+          const progress = Math.min(
+            (now - startTime) / duration,
+            1
+          );
+
+          // なめらかな加速・減速
+          const eased = progress * progress * (3 - 2 * progress);
+
+          // ツリー：下降しながら透明に
+          tree.setAttribute(
+            "position",
+            `0 0 ${0.1 - 0.9 * eased}`
+          );
+
+          changeOpacity(treeMaterials, 1 - eased);
+
+          // 門松：下から上昇しながら出現
+          kadomatsu.setAttribute(
+            "position",
+            `0 0 ${-0.8 + 0.9 * eased}`
+          );
+
+          changeOpacity(kadomatsuMaterials, eased);
+
+          if (progress < 1) {
+
+            animationFrame = requestAnimationFrame(animate);
+
+          } else {
+
+            // 最終状態
+            tree.setAttribute("visible", false);
+            tree.setAttribute("position", "0 0 0.1");
+
+            kadomatsu.setAttribute("position", "0 0 0.1");
+
+            changeOpacity(treeMaterials, 1);
+            changeOpacity(kadomatsuMaterials, 1);
+
+            animationFrame = null;
+
+          }
+
+        }
+
+        animationFrame = requestAnimationFrame(animate);
+
+      }
+
+      // マーカー認識
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(startTimer);
+
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+
+        resetModels();
+
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        // 5秒後に切り替え開始
+        startTimer = setTimeout(() => {
+          startTransition();
+        }, 5000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(startTimer);
+
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+        resetModels();
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+
+00:58 Shino kadomatsu.zip
+01:17 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR Debug</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+<body>
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item id="treeAsset" src="./Christmas_tree.glb"></a-asset-item>
+      <a-asset-item id="kadomatsuAsset" src="./kadomatsu.glb"></a-asset-item>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+      const target = document.querySelector("#target");
+
+      tree.addEventListener("model-loaded", () => {
+        console.log("TREE LOADED");
+      });
+
+      tree.addEventListener("model-error", (event) => {
+        console.error("TREE ERROR", event.detail);
+      });
+
+      kadomatsu.addEventListener("model-loaded", () => {
+        console.log("KADOMATSU LOADED");
+      });
+
+      kadomatsu.addEventListener("model-error", (event) => {
+        console.error("KADOMATSU ERROR", event.detail);
+      });
+
+      target.addEventListener("targetFound", () => {
+        console.log("TARGET FOUND");
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", true);
+      });
+
+      target.addEventListener("targetLost", () => {
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+      });
+    });
+  </script>
+</body>
+</html>
+
+01:22 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas AR</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item id="treeAsset" src="./Christmas_tree.glb"></a-asset-item>
+      <a-asset-item id="kadomatsuAsset" src="./kadomatsu.glb"></a-asset-item>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let timer = null;
+
+      tree.addEventListener("model-loaded", () => {
+        console.log("TREE LOADED");
+      });
+
+      tree.addEventListener("model-error", (event) => {
+        console.error("TREE ERROR", event.detail);
+      });
+
+      kadomatsu.addEventListener("model-loaded", () => {
+        console.log("KADOMATSU LOADED");
+      });
+
+      kadomatsu.addEventListener("model-error", (event) => {
+        console.error("KADOMATSU ERROR", event.detail);
+      });
+
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(timer);
+
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        timer = setTimeout(() => {
+
+          tree.setAttribute("visible", false);
+          kadomatsu.setAttribute("visible", true);
+
+          console.log("KADOMATSU DISPLAY");
+
+        }, 5000);
+
+      });
+
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(timer);
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+      });
+
+    });
+  </script>
+</body>
+</html>
+
+01:24 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Year AR</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+  <style>
+    #status {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 9999;
+      padding: 8px 12px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      font-size: 14px;
+      border-radius: 8px;
+      font-family: sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="status">読み込み中...</div>
+
+<a-scene
+  mindar-image="imageTargetSrc: ./targets.mind;"
+  vr-mode-ui="enabled: false"
+  device-orientation-permission-ui="enabled: false">
+
+  <a-assets>
+    <a-asset-item id="treeAsset" src="./Christmas_tree.glb"></a-asset-item>
+    <a-asset-item id="kadomatsuAsset" src="./kadomatsu.glb"></a-asset-item>
+  </a-assets>
+
+  <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+  <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+    <a-gltf-model
+      id="treeModel"
+      src="#treeAsset"
+      position="0 0 0.1"
+      scale="0.4 0.4 0.4"
+      rotation="-90 180 0"
+      visible="false">
+    </a-gltf-model>
+
+    <a-gltf-model
+      id="kadomatsuModel"
+      src="#kadomatsuAsset"
+      position="0 0 -0.8"
+      scale="0.15 0.15 0.15"
+      rotation="-90 180 0"
+      visible="false">
+    </a-gltf-model>
+
+  </a-entity>
+</a-scene>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const target = document.querySelector("#target");
+  const tree = document.querySelector("#treeModel");
+  const kadomatsu = document.querySelector("#kadomatsuModel");
+  const status = document.querySelector("#status");
+
+  let treeMaterials = [];
+  let kadomatsuMaterials = [];
+
+  let timer = null;
+  let animationFrame = null;
+
+  let treeLoaded = false;
+  let kadomatsuLoaded = false;
+
+  function setStatus(message) {
+    status.textContent = message;
+  }
+
+  function prepareModel(model, materials) {
+
+    model.object3D.traverse((object) => {
+
+      if (!object.isMesh) return;
+
+      const list = Array.isArray(object.material)
+        ? object.material
+        : [object.material];
+
+      list.forEach((material) => {
+
+        if (!material || materials.includes(material)) return;
+
+        material.transparent = true;
+        material.opacity = 1;
+        material.depthWrite = true;
+        material.needsUpdate = true;
+
+        materials.push(material);
+
+      });
+
+    });
+
+  }
+
+  function changeOpacity(materials, value) {
+    materials.forEach((material) => {
+      material.opacity = value;
+    });
+  }
+
+  tree.addEventListener("model-loaded", () => {
+    treeLoaded = true;
+    prepareModel(tree, treeMaterials);
+    changeOpacity(treeMaterials, 1);
+    setStatus("ツリー読み込み成功");
+  });
+
+  tree.addEventListener("model-error", (event) => {
+    setStatus("ツリー読み込み失敗");
+    console.error("TREE ERROR", event.detail);
+  });
+
+  kadomatsu.addEventListener("model-loaded", () => {
+    kadomatsuLoaded = true;
+    prepareModel(kadomatsu, kadomatsuMaterials);
+    changeOpacity(kadomatsuMaterials, 0);
+    setStatus("門松読み込み成功");
+  });
+
+  kadomatsu.addEventListener("model-error", (event) => {
+    setStatus("門松読み込み失敗");
+    console.error("KADOMATSU ERROR", event.detail);
+  });
+
+  function resetModels() {
+
+    tree.setAttribute("position", "0 0 0.1");
+    kadomatsu.setAttribute("position", "0 0 -0.8");
+
+    changeOpacity(treeMaterials, 1);
+    changeOpacity(kadomatsuMaterials, 0);
+
+  }
+
+  function startTransition() {
+
+    const duration = 3000;
+    const startTime = performance.now();
+
+    kadomatsu.setAttribute("visible", true);
+
+    function animate(now) {
+
+      const progress = Math.min(
+        (now - startTime) / duration,
+        1
+      );
+
+      const eased = progress * progress * (3 - 2 * progress);
+
+      tree.setAttribute(
+        "position",
+        `0 0 ${0.1 - 0.9 * eased}`
+      );
+
+      changeOpacity(treeMaterials, 1 - eased);
+
+      kadomatsu.setAttribute(
+        "position",
+        `0 0 ${-0.8 + 0.9 * eased}`
+      );
+
+      changeOpacity(kadomatsuMaterials, eased);
+
+      if (progress < 1) {
+
+        animationFrame = requestAnimationFrame(animate);
+
+      } else {
+
+        tree.setAttribute("visible", false);
+        tree.setAttribute("position", "0 0 0.1");
+
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+        changeOpacity(treeMaterials, 1);
+        changeOpacity(kadomatsuMaterials, 1);
+
+        animationFrame = null;
+        setStatus("あけましておめでとう！");
+      }
+
+    }
+
+    animationFrame = requestAnimationFrame(animate);
+
+  }
+
+  target.addEventListener("targetFound", () => {
+
+    clearTimeout(timer);
+
+    if (animationFrame !== null) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    }
+
+    resetModels();
+
+    tree.setAttribute("visible", true);
+    kadomatsu.setAttribute("visible", false);
+
+    setStatus(
+      `認識成功 / ツリー:${treeLoaded ? "OK" : "読込中"} / 門松:${kadomatsuLoaded ? "OK" : "読込中"}`
+    );
+
+    timer = setTimeout(() => {
+
+      if (!kadomatsuLoaded) {
+        setStatus("門松がまだ読み込まれていません");
+        return;
+      }
+
+      startTransition();
+
+    }, 5000);
+
+  });
+
+  target.addEventListener("targetLost", () => {
+
+    clearTimeout(timer);
+
+    if (animationFrame !== null) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    }
+
+    tree.setAttribute("visible", false);
+    kadomatsu.setAttribute("visible", false);
+
+    resetModels();
+
+    setStatus("マーカーを探しています");
+
+  });
+
+});
+</script>
+
+</body>
+</html>
+
+01:36 Shino <!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item
+        id="treeAsset"
+        src="./Christmas_tree.glb">
+      </a-asset-item>
+
+      <a-asset-item
+        id="kadomatsuAsset"
+        src="./kadomatsu.glb">
+      </a-asset-item>
+    </a-assets>
+
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false"
+        animation__sink="
+          property: position;
+          to: 0 0 -0.8;
+          dur: 3000;
+          easing: easeInCubic;
+          startEvents: sink;
+          autoplay: false">
+      </a-gltf-model>
+
+      <!-- 門松 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let sinkTimer = null;
+      let kadomatsuTimer = null;
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
+
+        // 両方のモデルを初期位置に戻す
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+        // ツリーを表示
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        console.log("Christmas tree appeared!");
+
+        // 5秒後にツリーが沈み始める
+        sinkTimer = setTimeout(() => {
+
+          tree.emit("sink");
+
+          console.log("Christmas tree sinking!");
+
+        }, 5000);
+
+        // 8秒後に門松を表示
+        kadomatsuTimer = setTimeout(() => {
+
+          tree.setAttribute("visible", false);
+          kadomatsu.setAttribute("visible", true);
+
+          console.log("Kadomatsu appeared!");
+
+        }, 8000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+        // 次回認識時のために初期位置へ戻す
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+11:28 Shino <!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item
+        id="treeAsset"
+        src="./Christmas_tree.glb">
+      </a-asset-item>
+
+      <a-asset-item
+        id="kadomatsuAsset"
+        src="./kadomatsu.glb">
+      </a-asset-item>
+    </a-assets>
+
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false"
+        animation__sink="
+          property: position;
+          to: 0 0 -0.8;
+          dur: 3000;
+          easing: easeInCubic;
+          startEvents: sink;
+          autoplay: false">
+      </a-gltf-model>
+
+      <!-- 門松 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0.3 0.8 0.1"
+        scale="0.15 0.15 0.15"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let sinkTimer = null;
+      let kadomatsuTimer = null;
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
+
+        // 両方のモデルを初期位置に戻す
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+        // ツリーを表示
+        tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
+
+        console.log("Christmas tree appeared!");
+
+        // 5秒後にツリーが沈み始める
+        sinkTimer = setTimeout(() => {
+
+          tree.emit("sink");
+
+          console.log("Christmas tree sinking!");
+
+        }, 5000);
+
+        // 8秒後に門松を表示
+        kadomatsuTimer = setTimeout(() => {
+
+          tree.setAttribute("visible", false);
+          kadomatsu.setAttribute("visible", true);
+
+          console.log("Kadomatsu appeared!");
+
+        }, 8000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+        // 次回認識時のために初期位置へ戻す
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+12:05 Shino 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Christmas AR</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+
+<body>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <a-asset-item
+        id="treeAsset"
+        src="./Christmas_tree.glb">
+      </a-asset-item>
+
+      <a-asset-item
+        id="kadomatsuAsset"
+        src="./kadomatsu.glb">
+      </a-asset-item>
+    </a-assets>
+
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+    <a-entity id="target" mindar-image-target="targetIndex: 0">
+
+      <!-- クリスマスツリー -->
+      <a-gltf-model
+        id="treeModel"
+        src="#treeAsset"
+        position="0 0 0.1"
+        scale="0.4 0.4 0.4"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+      <!-- 門松 -->
+      <a-gltf-model
+        id="kadomatsuModel"
+        src="#kadomatsuAsset"
+        position="0 0 0.1"
+        scale="0 0 0"
+        rotation="-90 180 0"
+        visible="false">
+      </a-gltf-model>
+
+    </a-entity>
+
+  </a-scene>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const target = document.querySelector("#target");
+      const tree = document.querySelector("#treeModel");
+      const kadomatsu = document.querySelector("#kadomatsuModel");
+
+      let startTimer = null;
+      let animationFrame = null;
+
+      // 初期状態に戻す
+      function resetModels() {
+
+        tree.setAttribute("position", "0 0 0.1");
+        tree.setAttribute("scale", "0.4 0.4 0.4");
+
+        kadomatsu.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("scale", "0 0 0");
+
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
+
+      }
+
+      // ツリーから門松への切り替え
+      function startTransition() {
+
+        const duration = 3000;
+        const startTime = performance.now();
+
+        // 門松を表示しておく
+        kadomatsu.setAttribute("visible", true);
+
+        function animate(now) {
+
+          const progress = Math.min(
+            (now - startTime) / duration,
+            1
+          );
+
+          // なめらかな加速・減速
+          const eased = progress * progress * (3 - 2 * progress);
+
+          // ツリーを徐々に小さくする
+          const treeScale = 0.4 * (1 - eased);
+
+          tree.setAttribute(
+            "scale",
+            `${treeScale} ${treeScale} ${treeScale}`
+          );
+
+          // 門松を徐々に大きくする
+          const kadomatsuScale = 0.15 * eased;
+
+          kadomatsu.setAttribute(
+            "scale",
+            `${kadomatsuScale} ${kadomatsuScale} ${kadomatsuScale}`
+          );
+
+          if (progress < 1) {
+
+            animationFrame = requestAnimationFrame(animate);
+
+          } else {
+
+            // 最終状態
+            tree.setAttribute("visible", false);
+            tree.setAttribute("scale", "0.4 0.4 0.4");
+
+            kadomatsu.setAttribute("scale", "0.15 0.15 0.15");
+
+            animationFrame = null;
+
+            console.log("Kadomatsu appeared!");
+
+          }
+
+        }
+
+        animationFrame = requestAnimationFrame(animate);
+
+      }
+
+      // マーカーを認識したとき
+      target.addEventListener("targetFound", () => {
+
+        clearTimeout(startTimer);
+
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+
+        resetModels();
+
+        // ツリーを表示
+        tree.setAttribute("visible", true);
+
+        console.log("Christmas tree appeared!");
+
+        // 5秒後に切り替え開始
+        startTimer = setTimeout(() => {
+
+          startTransition();
+
+        }, 5000);
+
+      });
+
+      // マーカーを見失ったとき
+      target.addEventListener("targetLost", () => {
+
+        clearTimeout(startTimer);
+
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+
+        resetModels();
 
       });
 
