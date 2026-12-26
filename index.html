@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -45,15 +44,22 @@
         position="0 0 0.1"
         scale="0.4 0.4 0.4"
         rotation="-90 180 0"
-        visible="false">
+        visible="false"
+        animation__sink="
+          property: position;
+          to: 0 0 -0.8;
+          dur: 3000;
+          easing: easeInCubic;
+          startEvents: sink;
+          autoplay: false">
       </a-gltf-model>
 
       <!-- 門松 -->
       <a-gltf-model
         id="kadomatsuModel"
         src="#kadomatsuAsset"
-        position="0 0 0.1"
-        scale="0 0 0"
+        position="0.3 0.8 0.1"
+        scale="0.15 0.15 0.15"
         rotation="-90 180 0"
         visible="false">
       </a-gltf-model>
@@ -69,119 +75,58 @@
       const tree = document.querySelector("#treeModel");
       const kadomatsu = document.querySelector("#kadomatsuModel");
 
-      let startTimer = null;
-      let animationFrame = null;
-
-      // 初期状態に戻す
-      function resetModels() {
-
-        tree.setAttribute("position", "0 0 0.1");
-        tree.setAttribute("scale", "0.4 0.4 0.4");
-
-        kadomatsu.setAttribute("position", "0 0 0.1");
-        kadomatsu.setAttribute("scale", "0 0 0");
-
-        tree.setAttribute("visible", false);
-        kadomatsu.setAttribute("visible", false);
-
-      }
-
-      // ツリーから門松への切り替え
-      function startTransition() {
-
-        const duration = 3000;
-        const startTime = performance.now();
-
-        // 門松を表示しておく
-        kadomatsu.setAttribute("visible", true);
-
-        function animate(now) {
-
-          const progress = Math.min(
-            (now - startTime) / duration,
-            1
-          );
-
-          // なめらかな加速・減速
-          const eased = progress * progress * (3 - 2 * progress);
-
-          // ツリーを徐々に小さくする
-          const treeScale = 0.4 * (1 - eased);
-
-          tree.setAttribute(
-            "scale",
-            ${treeScale} ${treeScale} ${treeScale}
-          );
-
-          // 門松を徐々に大きくする
-          const kadomatsuScale = 0.15 * eased;
-
-          kadomatsu.setAttribute(
-            "scale",
-            ${kadomatsuScale} ${kadomatsuScale} ${kadomatsuScale}
-          );
-
-          if (progress < 1) {
-
-            animationFrame = requestAnimationFrame(animate);
-
-          } else {
-
-            // 最終状態
-            tree.setAttribute("visible", false);
-            tree.setAttribute("scale", "0.4 0.4 0.4");
-
-            kadomatsu.setAttribute("scale", "0.15 0.15 0.15");
-
-            animationFrame = null;
-
-            console.log("Kadomatsu appeared!");
-
-          }
-
-        }
-
-        animationFrame = requestAnimationFrame(animate);
-
-      }
+      let sinkTimer = null;
+      let kadomatsuTimer = null;
 
       // マーカーを認識したとき
       target.addEventListener("targetFound", () => {
 
-        clearTimeout(startTimer);
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
 
-        if (animationFrame !== null) {
-          cancelAnimationFrame(animationFrame);
-          animationFrame = null;
-        }
-
-        resetModels();
+        // 両方のモデルを初期位置に戻す
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
 
         // ツリーを表示
         tree.setAttribute("visible", true);
+        kadomatsu.setAttribute("visible", false);
 
         console.log("Christmas tree appeared!");
 
-        // 5秒後に切り替え開始
-        startTimer = setTimeout(() => {
+        // 5秒後にツリーが沈み始める
+        sinkTimer = setTimeout(() => {
 
-          startTransition();
+          tree.emit("sink");
+
+          console.log("Christmas tree sinking!");
 
         }, 5000);
+
+        // 8秒後に門松を表示
+        kadomatsuTimer = setTimeout(() => {
+
+          tree.setAttribute("visible", false);
+          kadomatsu.setAttribute("visible", true);
+
+          console.log("Kadomatsu appeared!");
+
+        }, 8000);
 
       });
 
       // マーカーを見失ったとき
       target.addEventListener("targetLost", () => {
 
-        clearTimeout(startTimer);
+        clearTimeout(sinkTimer);
+        clearTimeout(kadomatsuTimer);
 
-        if (animationFrame !== null) {
-          cancelAnimationFrame(animationFrame);
-          animationFrame = null;
-        }
+        tree.setAttribute("visible", false);
+        kadomatsu.setAttribute("visible", false);
 
-        resetModels();
+        // 次回認識時のために初期位置へ戻す
+        tree.setAttribute("position", "0 0 0.1");
+        kadomatsu.setAttribute("position", "0 0 0.1");
 
       });
 
