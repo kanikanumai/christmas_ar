@@ -199,6 +199,7 @@
       let transitionTimer = null;
       let finishTimer = null;
       let sparkleLoopTimer = null;
+      let growTimer = null;
 
       // 星形のキラキラを発生させる
       function createSparkles() {
@@ -249,6 +250,7 @@
 
         clearTimeout(transitionTimer);
         clearTimeout(finishTimer);
+        clearTimeout(growTimer);
         clearInterval(sparkleLoopTimer);
 
         sparkleLoopTimer = null;
@@ -288,9 +290,12 @@
 
           kadomatsu.setAttribute("visible", true);
 
+          // ツリー縮小開始
           tree.emit("shrink");
-          setTimeout(() => {
-          kadomatsu.emit("grow");
+
+          // 2秒遅れて門松の拡大開始
+          growTimer = setTimeout(() => {
+            kadomatsu.emit("grow");
           }, 2000);
 
           // 正月文字に切り替え
@@ -301,7 +306,7 @@
           void newYearText.offsetWidth;
           newYearText.classList.add("showText");
 
-          // 3秒後にツリーを非表示、星の発生も停止
+          // 5秒後にツリーを非表示、星の発生も停止
           finishTimer = setTimeout(() => {
 
             clearInterval(sparkleLoopTimer);
@@ -319,6 +324,7 @@
 
         clearTimeout(transitionTimer);
         clearTimeout(finishTimer);
+        clearTimeout(growTimer);
         clearInterval(sparkleLoopTimer);
 
         sparkleLoopTimer = null;
