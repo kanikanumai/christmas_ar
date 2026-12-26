@@ -278,10 +278,10 @@
         // ツリー出現と同時に星を発生させる
         createSparkles();
 
-        // 1.2秒ごとに星を発生させ続ける
+        // 2秒ごとに星を発生させ続ける
         sparkleLoopTimer = setInterval(() => {
           createSparkles();
-        }, 1200);
+        }, 200);
 
         // 5秒後に切り替え開始
         transitionTimer = setTimeout(() => {
@@ -299,7 +299,7 @@
           void newYearText.offsetWidth;
           newYearText.classList.add("showText");
 
-          // 2秒後にツリーを非表示、星の発生も停止
+          // 3秒後にツリーを非表示、星の発生も停止
           finishTimer = setTimeout(() => {
 
             clearInterval(sparkleLoopTimer);
@@ -307,7 +307,7 @@
 
             tree.setAttribute("visible", false);
 
-          }, 2000);
+          }, 3000);
 
         }, 5000);
 
