@@ -289,7 +289,9 @@
           kadomatsu.setAttribute("visible", true);
 
           tree.emit("shrink");
+          setTimeout(() => {
           kadomatsu.emit("grow");
+          }, 2000);
 
           // 正月文字に切り替え
           christmasText.style.display = "none";
