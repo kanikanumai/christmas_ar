@@ -278,12 +278,12 @@
         // ツリー出現と同時に星を発生させる
         createSparkles();
 
-        // 0.35秒ごとに星を発生させ続ける
+        // 0.9秒ごとに星を発生させ続ける
         sparkleLoopTimer = setInterval(() => {
           createSparkles();
-        }, 350);
+        }, 900);
 
-        // 5秒後に切り替え開始
+        // 10秒後に切り替え開始
         transitionTimer = setTimeout(() => {
 
           kadomatsu.setAttribute("visible", true);
@@ -309,7 +309,7 @@
 
           }, 3000);
 
-        }, 5000);
+        }, 10000);
 
       });
 
