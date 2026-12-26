@@ -112,6 +112,65 @@
       }
     }
 
+    /* 門松の後光 */
+    #halo {
+      position: fixed;
+      inset: 0;
+      z-index: 998;
+      pointer-events: none;
+      display: none;
+      opacity: 0;
+      background:
+        radial-gradient(
+          circle at 50% 50%,
+          rgba(255, 255, 225, 0.95) 0%,
+          rgba(255, 230, 160, 0.7) 12%,
+          rgba(255, 205, 100, 0.25) 32%,
+          transparent 52%
+        ),
+        repeating-conic-gradient(
+          from 0deg at 50% 50%,
+          transparent 0deg 7deg,
+          rgba(255, 220, 130, 0.7) 8deg 10deg,
+          transparent 11deg 18deg
+        );
+      -webkit-mask-image: radial-gradient(
+        ellipse at center,
+        transparent 0%,
+        black 13%,
+        black 48%,
+        transparent 78%
+      );
+      mask-image: radial-gradient(
+        ellipse at center,
+        transparent 0%,
+        black 13%,
+        black 48%,
+        transparent 78%
+      );
+    }
+
+    .showHalo {
+      animation: haloReveal 2.2s ease-out forwards;
+    }
+
+    @keyframes haloReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(0deg);
+      }
+      25% {
+        opacity: 1;
+      }
+      65% {
+        opacity: 0.8;
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.2) rotate(18deg);
+      }
+    }
+
   </style>
 </head>
 
@@ -181,6 +240,9 @@
 
   </a-scene>
 
+  <!-- 後光表示エリア -->
+  <div id="halo"></div>
+
   <!-- キラキラ表示エリア -->
   <div id="sparkles"></div>
 
@@ -195,10 +257,12 @@
       const christmasText = document.querySelector("#christmasText");
       const newYearText = document.querySelector("#newYearText");
       const sparkles = document.querySelector("#sparkles");
+      const halo = document.querySelector("#halo");
 
       let transitionTimer = null;
       let finishTimer = null;
       let sparkleLoopTimer = null;
+      let haloTimer = null;
 
       // 星形のキラキラを発生させる
       function createSparkles() {
@@ -245,16 +309,38 @@
         }
       }
 
+      // 後光を表示する
+      function showHalo() {
+
+        halo.style.display = "block";
+        halo.classList.remove("showHalo");
+
+        void halo.offsetWidth;
+
+        halo.classList.add("showHalo");
+
+        clearTimeout(haloTimer);
+
+        haloTimer = setTimeout(() => {
+          halo.style.display = "none";
+          halo.classList.remove("showHalo");
+        }, 2300);
+      }
+
       target.addEventListener("targetFound", () => {
 
         clearTimeout(transitionTimer);
         clearTimeout(finishTimer);
         clearInterval(sparkleLoopTimer);
+        clearTimeout(haloTimer);
 
         sparkleLoopTimer = null;
 
         sparkles.style.display = "none";
         sparkles.innerHTML = "";
+
+        halo.style.display = "none";
+        halo.classList.remove("showHalo");
 
         // 初期状態に戻す
         tree.setAttribute("position", "0 0 0.1");
@@ -299,13 +385,25 @@
           void newYearText.offsetWidth;
           newYearText.classList.add("showText");
 
-          // 3秒後にツリーを非表示、星の発生も停止
+          // 切り替え開始から1秒後に星の発生を停止
+          // （従来より2秒早く停止）
           finishTimer = setTimeout(() => {
 
             clearInterval(sparkleLoopTimer);
             sparkleLoopTimer = null;
 
+          }, 1000);
+
+          // 切り替え開始から3秒後にツリーを非表示
+          setTimeout(() => {
+
             tree.setAttribute("visible", false);
+
+            // 門松完成と同時に後光を表示
+            showHalo();
+
+            // 完成の瞬間に星を一度だけ発生
+            createSparkles();
 
           }, 3000);
 
@@ -316,29 +414,3 @@
       target.addEventListener("targetLost", () => {
 
         clearTimeout(transitionTimer);
-        clearTimeout(finishTimer);
-        clearInterval(sparkleLoopTimer);
-
-        sparkleLoopTimer = null;
-
-        tree.setAttribute("visible", false);
-        kadomatsu.setAttribute("visible", false);
-
-        tree.setAttribute("position", "0 0 0.1");
-        tree.setAttribute("scale", "0.4 0.4 0.4");
-
-        kadomatsu.setAttribute("position", "0 0 0.1");
-        kadomatsu.setAttribute("scale", "0 0 0");
-
-        // 文字と星も消す
-        arMessage.style.display = "none";
-        sparkles.style.display = "none";
-        sparkles.innerHTML = "";
-
-      });
-
-    });
-  </script>
-
-</body>
-</html>
