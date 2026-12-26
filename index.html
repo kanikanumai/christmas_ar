@@ -53,6 +53,23 @@
       margin-top: 8px;
       color: #ffffff;
     }
+
+    /* 文字の登場アニメーション */
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .showText {
+      animation: floatIn 1.2s ease-out both;
+    }
+
   </style>
 </head>
 
@@ -156,6 +173,10 @@
         christmasText.style.display = "block";
         newYearText.style.display = "none";
 
+        christmasText.classList.remove("showText");
+        void christmasText.offsetWidth;
+        christmasText.classList.add("showText");
+
         // 5秒後に切り替え開始
         transitionTimer = setTimeout(() => {
 
@@ -167,6 +188,10 @@
           // 正月文字に切り替え
           christmasText.style.display = "none";
           newYearText.style.display = "block";
+
+          newYearText.classList.remove("showText");
+          void newYearText.offsetWidth;
+          newYearText.classList.add("showText");
 
           // 3秒後にツリーを非表示
           finishTimer = setTimeout(() => {
